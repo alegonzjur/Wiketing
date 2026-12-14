@@ -7,6 +7,7 @@ from django.http import Http404, HttpResponse
 from django.urls import re_path
 from categorias.views import CategoriaViewSet
 from guias.views import GuiaViewSet
+from busqueda.views import BuscarView
 from tickets.views import TicketViewSet, ComentarioViewSet, DashboardResumenView
 from usuarios.views import TicketingTokenObtainPairView, UsuarioActualView
 
@@ -35,6 +36,7 @@ urlpatterns = [
     path("api/token/refresh/", TokenRefreshView.as_view(), name="token_refresh"),
     path("api/usuarios/me/", UsuarioActualView.as_view(), name="usuario_actual"),
     path("api/dashboard/resumen/", DashboardResumenView.as_view(), name="dashboard_resumen"),
+    path("api/buscar/", BuscarView.as_view(), name="buscar"),
 
     # Login/logout de sesión — puente de desarrollo para la API navegable
     # (útil para probar/depurar desde el navegador con tu superusuario).
