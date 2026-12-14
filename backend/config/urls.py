@@ -6,6 +6,7 @@ from django.conf import settings
 from django.http import Http404, HttpResponse
 from django.urls import re_path
 from categorias.views import CategoriaViewSet
+from guias.views import GuiaViewSet
 from tickets.views import TicketViewSet, ComentarioViewSet, DashboardResumenView
 from usuarios.views import TicketingTokenObtainPairView, UsuarioActualView
 
@@ -13,6 +14,7 @@ router = DefaultRouter()
 router.register("categorias", CategoriaViewSet, basename="categoria")
 router.register("tickets", TicketViewSet, basename="ticket")
 router.register("comentarios", ComentarioViewSet, basename="comentario")
+router.register("guias", GuiaViewSet, basename="guia")
 
 def spa(request):
     index = settings.FRONTEND_DIST / "index.html"
