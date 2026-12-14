@@ -3,7 +3,7 @@ from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenRefreshView
 from django.conf import settings
-from django.http import HttpResponse
+from django.http import Http404, HttpResponse
 from django.urls import re_path
 from categorias.views import CategoriaViewSet
 from tickets.views import TicketViewSet, ComentarioViewSet, DashboardResumenView
@@ -15,7 +15,11 @@ router.register("tickets", TicketViewSet, basename="ticket")
 router.register("comentarios", ComentarioViewSet, basename="comentario")
 
 def spa(request):
-    html = (settings.FRONTEND_DIST / "index.html").read_text(encoding="utf-8")
+    index = settings.FRONTEND_DIST / "index.html"
+    if not index.is_file():
+        # Sin build del frontend: 404 claro en vez de un 500 por FileNotFoundError.
+        raise Http404("Falta frontend/dist/index.html: ejecuta `npm run build` en frontend/.")
+    html = index.read_text(encoding="utf-8")
     r = HttpResponse(html)
     r["Cache-Control"] = "no-cache"
     return r
